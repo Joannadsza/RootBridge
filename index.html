@@ -1,0 +1,1319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RootBridge – Building Bridges, Changing Lives</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  /* ── TOKENS ─────────────────────────────────────── */
+  :root {
+    --indigo:    #37307A;
+    --periwinkle:#605DB0;
+    --teal:      #56C4C2;
+    --yellow:    #F4C21D;
+    --orange:    #F76B2A;
+    --green:     #2DBB68;
+    --white:     #FFFFFF;
+    --text-dark: #1A1733;
+    --text-mid:  #4A4870;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body:    'Inter', sans-serif;
+    --font-mono:    'Space Mono', monospace;
+  }
+
+  /* ── RESET ──────────────────────────────────────── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: var(--font-body); color: var(--text-dark); background: var(--white); overflow-x: hidden; }
+  img { max-width: 100%; display: block; }
+  a { text-decoration: none; color: inherit; }
+
+  /* ── PAGES ──────────────────────────────────────── */
+  .page { display: none; }
+  .page.active { display: block; }
+
+  /* ── NAVBAR ─────────────────────────────────────── */
+  nav {
+    background: var(--indigo);
+    position: sticky; top: 0; z-index: 999;
+    padding: 0 2rem;
+    box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+  }
+  .nav-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 0.5rem;
+    font-family: var(--font-display); font-size: 1.4rem;
+    color: var(--white); font-weight: 700;
+    cursor: pointer;
+  }
+  .nav-logo span { color: var(--teal); }
+  .nav-logo-icon {
+    width: 38px; height: 38px;
+    background: var(--teal); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .nav-links {
+    display: flex; align-items: center; gap: 0.1rem;
+    list-style: none; flex-wrap: wrap;
+  }
+  .nav-links li a, .nav-links li button {
+    background: none; border: none; cursor: pointer;
+    color: rgba(255,255,255,0.82); font-family: var(--font-body);
+    font-size: 0.78rem; font-weight: 500; letter-spacing: 0.02em;
+    padding: 0.45rem 0.65rem; border-radius: 6px;
+    transition: background 0.2s, color 0.2s;
+    white-space: nowrap;
+  }
+  .nav-links li a:hover, .nav-links li button:hover,
+  .nav-links li a.active, .nav-links li button.active {
+    background: rgba(255,255,255,0.12); color: var(--white);
+  }
+  .nav-donate-btn {
+    background: var(--yellow) !important;
+    color: var(--indigo) !important; font-weight: 700 !important;
+    border-radius: 20px !important; padding: 0.45rem 1rem !important;
+  }
+  .nav-donate-btn:hover { background: #e6b418 !important; }
+
+  /* ── HAMBURGER ──────────────────────────────────── */
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: all 0.3s; }
+
+  /* ── FOOTER ─────────────────────────────────────── */
+  footer {
+    background: var(--indigo); color: var(--white);
+    padding: 4rem 2rem 1.5rem;
+  }
+  .footer-inner {
+    max-width: 1280px; margin: 0 auto;
+    display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+  }
+  .footer-brand p { font-size: 0.88rem; color: rgba(255,255,255,0.65); margin-top: 0.75rem; line-height: 1.7; }
+  .footer-col h4 { font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); margin-bottom: 1rem; font-family: var(--font-mono); }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 0.5rem; }
+  .footer-col ul li button { background: none; border: none; color: rgba(255,255,255,0.72); cursor: pointer; font-size: 0.88rem; font-family: var(--font-body); transition: color 0.2s; }
+  .footer-col ul li button:hover { color: var(--teal); }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,0.12); margin-top: 3rem; padding-top: 1.5rem; max-width: 1280px; margin-left: auto; margin-right: auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+  .footer-bottom p { font-size: 0.8rem; color: rgba(255,255,255,0.45); }
+  .social-links { display: flex; gap: 0.75rem; }
+  .social-links a { width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.1); display: flex; align-items: center; justify-content: center; font-size: 0.8rem; color: var(--white); transition: background 0.2s; }
+  .social-links a:hover { background: var(--teal); }
+
+  /* ── SHARED SECTION STYLES ──────────────────────── */
+  .section { padding: 5rem 2rem; }
+  .section-inner { max-width: 1280px; margin: 0 auto; }
+  .section-label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal); margin-bottom: 0.75rem; }
+  .section-title { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 700; line-height: 1.15; color: var(--indigo); margin-bottom: 1rem; }
+  .section-title.light { color: var(--white); }
+  .section-subtitle { font-size: 1.05rem; color: var(--text-mid); line-height: 1.75; max-width: 600px; }
+  .section-subtitle.light { color: rgba(255,255,255,0.75); }
+
+  .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1.75rem; border-radius: 30px; font-weight: 600; font-size: 0.9rem; cursor: pointer; border: none; transition: all 0.25s; }
+  .btn-yellow { background: var(--yellow); color: var(--indigo); }
+  .btn-yellow:hover { background: #e6b418; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(244,194,29,0.35); }
+  .btn-outline { background: transparent; color: var(--white); border: 2px solid rgba(255,255,255,0.5); }
+  .btn-outline:hover { border-color: var(--white); background: rgba(255,255,255,0.1); }
+  .btn-teal { background: var(--teal); color: var(--white); }
+  .btn-teal:hover { background: #45b0ae; transform: translateY(-2px); }
+
+  .card { background: var(--white); border-radius: 16px; padding: 2rem; box-shadow: 0 4px 24px rgba(55,48,122,0.08); transition: transform 0.25s, box-shadow 0.25s; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(55,48,122,0.15); }
+
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; align-items: center; }
+
+  .badge { display: inline-block; padding: 0.3rem 0.85rem; border-radius: 20px; font-size: 0.75rem; font-weight: 600; font-family: var(--font-mono); }
+  .badge-teal { background: rgba(86,196,194,0.15); color: var(--teal); }
+  .badge-green { background: rgba(45,187,104,0.15); color: var(--green); }
+  .badge-yellow { background: rgba(244,194,29,0.15); color: #c9980e; }
+  .badge-orange { background: rgba(247,107,42,0.15); color: var(--orange); }
+
+  /* ── DECORATIVE CIRCLES ─────────────────────────── */
+  .deco { position: absolute; border-radius: 50%; opacity: 0.18; pointer-events: none; }
+
+  /* ══════════════════════════════════════════════════
+     HOME PAGE
+  ══════════════════════════════════════════════════ */
+  /* Hero */
+  .hero {
+    background: var(--periwinkle);
+    position: relative; overflow: hidden;
+    padding: 5rem 2rem 4rem;
+    min-height: 88vh; display: flex; align-items: center;
+  }
+  .hero-inner { max-width: 1280px; margin: 0 auto; position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center; }
+  .hero-label { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal); margin-bottom: 1rem; }
+  .hero h1 { font-family: var(--font-display); font-size: clamp(2.4rem, 4.5vw, 4rem); font-weight: 800; color: var(--white); line-height: 1.1; margin-bottom: 1.25rem; }
+  .hero h1 em { color: var(--yellow); font-style: normal; }
+  .hero p { font-size: 1.1rem; color: rgba(255,255,255,0.82); line-height: 1.75; margin-bottom: 2rem; max-width: 520px; }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .hero-stats { display: flex; gap: 2.5rem; margin-top: 3rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.15); }
+  .hero-stat strong { display: block; font-size: 2rem; font-weight: 800; color: var(--yellow); font-family: var(--font-display); }
+  .hero-stat span { font-size: 0.82rem; color: rgba(255,255,255,0.65); }
+  .hero-visual { position: relative; display: flex; justify-content: center; }
+  .hero-card-stack { position: relative; width: 340px; height: 380px; }
+  .hero-card-back { position: absolute; top: 30px; left: 30px; right: -30px; bottom: -30px; background: rgba(255,255,255,0.1); border-radius: 24px; transform: rotate(5deg); }
+  .hero-card-front { position: absolute; inset: 0; background: var(--white); border-radius: 24px; padding: 2rem; box-shadow: 0 20px 60px rgba(0,0,0,0.2); }
+  .hero-card-front h3 { font-family: var(--font-display); color: var(--indigo); font-size: 1.1rem; margin-bottom: 1.25rem; }
+  .impact-bar { margin-bottom: 1rem; }
+  .impact-bar label { display: flex; justify-content: space-between; font-size: 0.78rem; color: var(--text-mid); margin-bottom: 0.4rem; }
+  .impact-bar-track { height: 8px; background: #eee; border-radius: 4px; overflow: hidden; }
+  .impact-bar-fill { height: 100%; border-radius: 4px; }
+  .deco-c1 { width: 320px; height: 320px; background: var(--orange); top: -80px; right: -80px; }
+  .deco-c2 { width: 200px; height: 200px; background: var(--green); bottom: -40px; left: -60px; }
+  .deco-c3 { width: 140px; height: 140px; background: var(--teal); top: 40%; right: 10%; }
+
+  /* Marquee */
+  .marquee-strip { background: var(--teal); padding: 0.9rem 0; overflow: hidden; white-space: nowrap; }
+  .marquee-inner { display: inline-flex; gap: 3rem; animation: marquee 22s linear infinite; }
+  .marquee-inner span { font-family: var(--font-mono); font-size: 0.78rem; color: var(--indigo); font-weight: 700; letter-spacing: 0.08em; }
+  .marquee-inner span::before { content: "✦ "; color: var(--indigo); }
+  @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+  /* Impact Section */
+  .impact-section { background: var(--indigo); position: relative; overflow: hidden; }
+  .impact-section .section-inner { position: relative; z-index: 2; }
+  .impact-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: rgba(255,255,255,0.1); border-radius: 16px; overflow: hidden; margin-top: 3rem; }
+  .impact-cell { background: rgba(255,255,255,0.04); padding: 2.5rem 2rem; text-align: center; }
+  .impact-cell:hover { background: rgba(255,255,255,0.08); }
+  .impact-num { font-family: var(--font-display); font-size: 2.8rem; font-weight: 800; color: var(--yellow); display: block; }
+  .impact-cell p { font-size: 0.88rem; color: rgba(255,255,255,0.65); margin-top: 0.4rem; }
+
+  /* Programs Preview */
+  .prog-card { border-top: 4px solid; }
+  .prog-card:nth-child(1) { border-color: var(--teal); }
+  .prog-card:nth-child(2) { border-color: var(--green); }
+  .prog-card:nth-child(3) { border-color: var(--orange); }
+  .prog-icon { width: 48px; height: 48px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 1rem; }
+  .prog-card h3 { font-family: var(--font-display); font-size: 1.2rem; color: var(--indigo); margin-bottom: 0.5rem; }
+  .prog-card p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.7; }
+
+  /* CTA Banner */
+  .cta-banner { background: var(--indigo); padding: 4rem 2rem; position: relative; overflow: hidden; }
+  .cta-banner-inner { max-width: 800px; margin: 0 auto; text-align: center; position: relative; z-index: 2; }
+  .cta-banner h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 3vw, 2.5rem); color: var(--white); margin-bottom: 1rem; }
+  .cta-banner p { color: rgba(255,255,255,0.72); margin-bottom: 2rem; font-size: 1rem; }
+  .cta-banner-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+  /* ══════════════════════════════════════════════════
+     ABOUT PAGE
+  ══════════════════════════════════════════════════ */
+  .page-hero { background: var(--indigo); padding: 5rem 2rem; position: relative; overflow: hidden; }
+  .page-hero-inner { max-width: 1280px; margin: 0 auto; position: relative; z-index: 2; }
+  .page-hero h1 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3.5rem); color: var(--white); font-weight: 800; margin-top: 0.5rem; }
+  .breadcrumb { font-family: var(--font-mono); font-size: 0.75rem; color: rgba(255,255,255,0.5); margin-bottom: 0.5rem; }
+  .breadcrumb span { color: var(--teal); }
+
+  .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .team-card { text-align: center; }
+  .team-avatar { width: 90px; height: 90px; border-radius: 50%; margin: 0 auto 1rem; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; font-family: var(--font-display); color: var(--white); }
+  .team-card h4 { font-family: var(--font-display); color: var(--indigo); font-size: 1rem; margin-bottom: 0.2rem; }
+  .team-card p { font-size: 0.8rem; color: var(--text-mid); }
+
+  .value-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .value-card { background: var(--indigo); border-radius: 16px; padding: 2rem; color: var(--white); position: relative; overflow: hidden; }
+  .value-card::before { content: ""; position: absolute; top: -20px; right: -20px; width: 100px; height: 100px; border-radius: 50%; opacity: 0.12; }
+  .value-card:nth-child(1)::before { background: var(--teal); }
+  .value-card:nth-child(2)::before { background: var(--orange); }
+  .value-card:nth-child(3)::before { background: var(--green); }
+  .value-card h3 { font-family: var(--font-display); margin-bottom: 0.5rem; }
+  .value-card p { font-size: 0.88rem; opacity: 0.75; line-height: 1.7; }
+
+  /* ══════════════════════════════════════════════════
+     MISSION PAGE
+  ══════════════════════════════════════════════════ */
+  .mission-pillars { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-top: 3rem; }
+  .pillar { display: flex; gap: 1.5rem; align-items: flex-start; background: #f8f7fe; border-radius: 16px; padding: 2rem; border-left: 4px solid var(--teal); }
+  .pillar:nth-child(2) { border-color: var(--green); }
+  .pillar:nth-child(3) { border-color: var(--orange); }
+  .pillar:nth-child(4) { border-color: var(--yellow); }
+  .pillar-icon { width: 52px; height: 52px; flex-shrink: 0; border-radius: 12px; background: var(--indigo); display: flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+  .pillar h3 { font-family: var(--font-display); color: var(--indigo); margin-bottom: 0.4rem; }
+  .pillar p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.7; }
+
+  .sdg-grid { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+  .sdg-pill { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.8rem; font-weight: 600; color: var(--white); }
+
+  /* ══════════════════════════════════════════════════
+     PROGRAMS PAGE
+  ══════════════════════════════════════════════════ */
+  .programs-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; margin-top: 3rem; }
+  .program-card { background: var(--white); border-radius: 20px; overflow: hidden; box-shadow: 0 4px 24px rgba(55,48,122,0.08); transition: transform 0.25s; }
+  .program-card:hover { transform: translateY(-4px); }
+  .program-card-header { padding: 2rem; color: var(--white); position: relative; overflow: hidden; min-height: 140px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .program-card-header h3 { font-family: var(--font-display); font-size: 1.3rem; position: relative; z-index: 2; }
+  .program-card-header .prog-badge { font-family: var(--font-mono); font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; opacity: 0.8; margin-bottom: 0.25rem; position: relative; z-index: 2; }
+  .program-card-body { padding: 1.5rem 2rem 2rem; }
+  .program-card-body p { font-size: 0.9rem; color: var(--text-mid); line-height: 1.75; margin-bottom: 1.25rem; }
+  .program-meta { display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  /* ══════════════════════════════════════════════════
+     SUCCESS STORIES PAGE
+  ══════════════════════════════════════════════════ */
+  .stories-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+  .story-card { background: var(--white); border-radius: 20px; padding: 2rem; box-shadow: 0 4px 24px rgba(55,48,122,0.08); position: relative; }
+  .story-card::before { content: "\201C"; font-family: var(--font-display); font-size: 4rem; color: var(--teal); position: absolute; top: 1rem; left: 1.5rem; line-height: 1; opacity: 0.3; }
+  .story-text { font-size: 0.92rem; color: var(--text-mid); line-height: 1.75; margin-bottom: 1.5rem; padding-top: 1.5rem; font-style: italic; }
+  .story-person { display: flex; align-items: center; gap: 0.75rem; }
+  .story-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--white); font-size: 0.9rem; flex-shrink: 0; }
+  .story-person h4 { font-size: 0.88rem; font-weight: 600; color: var(--indigo); }
+  .story-person p { font-size: 0.75rem; color: var(--text-mid); }
+
+  /* ══════════════════════════════════════════════════
+     GALLERY PAGE
+  ══════════════════════════════════════════════════ */
+  .gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem; }
+  .gallery-item { border-radius: 12px; overflow: hidden; aspect-ratio: 4/3; position: relative; cursor: pointer; }
+  .gallery-item:nth-child(1), .gallery-item:nth-child(4) { grid-column: span 2; }
+  .gallery-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; font-size: 2rem; }
+  .gallery-placeholder p { font-size: 0.8rem; font-family: var(--font-mono); opacity: 0.7; }
+  .gallery-overlay { position: absolute; inset: 0; background: rgba(55,48,122,0.6); opacity: 0; transition: opacity 0.3s; display: flex; align-items: center; justify-content: center; color: var(--white); font-size: 1.5rem; }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+  /* ══════════════════════════════════════════════════
+     VOLUNTEER PAGE
+  ══════════════════════════════════════════════════ */
+  .volunteer-roles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .role-card { background: var(--white); border-radius: 16px; padding: 1.75rem; box-shadow: 0 4px 24px rgba(55,48,122,0.08); border-top: 3px solid; }
+  .role-card:nth-child(1) { border-color: var(--teal); }
+  .role-card:nth-child(2) { border-color: var(--orange); }
+  .role-card:nth-child(3) { border-color: var(--green); }
+  .role-card:nth-child(4) { border-color: var(--yellow); }
+  .role-card:nth-child(5) { border-color: var(--periwinkle); }
+  .role-card:nth-child(6) { border-color: var(--indigo); }
+  .role-card h3 { font-family: var(--font-display); color: var(--indigo); margin-bottom: 0.4rem; }
+  .role-card p { font-size: 0.85rem; color: var(--text-mid); line-height: 1.7; margin-bottom: 1rem; }
+
+  .vol-form { background: var(--white); border-radius: 20px; padding: 2.5rem; box-shadow: 0 8px 40px rgba(55,48,122,0.12); max-width: 680px; margin: 0 auto; }
+  .vol-form h3 { font-family: var(--font-display); color: var(--indigo); font-size: 1.5rem; margin-bottom: 1.5rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label { display: block; font-size: 0.8rem; font-weight: 600; color: var(--text-mid); margin-bottom: 0.4rem; letter-spacing: 0.03em; }
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%; padding: 0.7rem 1rem; border: 1.5px solid #e0dff0; border-radius: 10px;
+    font-family: var(--font-body); font-size: 0.9rem; color: var(--text-dark);
+    transition: border-color 0.2s; background: #fafafe;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    outline: none; border-color: var(--periwinkle);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  /* ══════════════════════════════════════════════════
+     DONATE PAGE
+  ══════════════════════════════════════════════════ */
+  .donate-hero { background: var(--periwinkle); padding: 4rem 2rem; text-align: center; position: relative; overflow: hidden; }
+  .donate-hero h1 { font-family: var(--font-display); font-size: clamp(2rem, 4vw, 3rem); color: var(--white); margin: 0.5rem 0 1rem; }
+  .donate-hero p { color: rgba(255,255,255,0.8); max-width: 560px; margin: 0 auto; font-size: 1.05rem; }
+  .donate-amounts { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin: 2.5rem 0 1.5rem; }
+  .amount-btn { padding: 1rem 2rem; border-radius: 12px; border: 2px solid rgba(255,255,255,0.3); color: var(--white); font-size: 1.2rem; font-weight: 700; cursor: pointer; background: rgba(255,255,255,0.1); transition: all 0.2s; font-family: var(--font-display); }
+  .amount-btn:hover, .amount-btn.selected { background: var(--white); color: var(--indigo); border-color: var(--white); }
+  .donate-form-area { max-width: 520px; margin: 0 auto; }
+  .donate-impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 3rem; }
+  .donate-impact-card { text-align: center; padding: 2rem; background: #f8f7fe; border-radius: 16px; }
+  .donate-impact-card .amount { font-family: var(--font-display); font-size: 1.8rem; color: var(--indigo); font-weight: 800; }
+  .donate-impact-card p { font-size: 0.88rem; color: var(--text-mid); margin-top: 0.4rem; line-height: 1.6; }
+
+  /* ══════════════════════════════════════════════════
+     CONTACT PAGE
+  ══════════════════════════════════════════════════ */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 4rem; margin-top: 3rem; }
+  .contact-info-item { display: flex; gap: 1rem; align-items: flex-start; margin-bottom: 2rem; }
+  .contact-icon { width: 48px; height: 48px; background: rgba(86,196,194,0.12); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+  .contact-info-item h4 { font-weight: 600; color: var(--indigo); margin-bottom: 0.2rem; }
+  .contact-info-item p { font-size: 0.88rem; color: var(--text-mid); line-height: 1.6; }
+
+  /* ══════════════════════════════════════════════════
+     BLOG PAGE
+  ══════════════════════════════════════════════════ */
+  .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem; }
+  .blog-card { background: var(--white); border-radius: 20px; overflow: hidden; box-shadow: 0 4px 24px rgba(55,48,122,0.08); transition: transform 0.25s; }
+  .blog-card:hover { transform: translateY(-4px); }
+  .blog-thumb { height: 180px; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; }
+  .blog-body { padding: 1.5rem; }
+  .blog-body .blog-meta { font-size: 0.75rem; color: var(--text-mid); font-family: var(--font-mono); margin-bottom: 0.5rem; }
+  .blog-body h3 { font-family: var(--font-display); color: var(--indigo); font-size: 1.05rem; margin-bottom: 0.5rem; line-height: 1.3; }
+  .blog-body p { font-size: 0.85rem; color: var(--text-mid); line-height: 1.7; margin-bottom: 1rem; }
+  .blog-read-more { color: var(--periwinkle); font-size: 0.82rem; font-weight: 600; }
+
+  /* ── RESPONSIVE ─────────────────────────────────── */
+  @media (max-width: 1024px) {
+    .grid-4, .impact-grid, .footer-inner, .team-grid { grid-template-columns: repeat(2, 1fr); }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+  }
+  @media (max-width: 768px) {
+    .nav-links { display: none; flex-direction: column; gap: 0; position: absolute; top: 68px; left: 0; right: 0; background: var(--indigo); padding: 1rem 0; }
+    .nav-links.open { display: flex; }
+    .hamburger { display: flex; }
+    .grid-3, .grid-2, .programs-grid, .stories-grid, .contact-grid, .blog-grid, .volunteer-roles, .mission-pillars, .value-cards { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .gallery-item:nth-child(1), .gallery-item:nth-child(4) { grid-column: span 1; }
+    .footer-inner { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .donate-impact-grid { grid-template-columns: 1fr; }
+    .impact-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="navigate('home')">
+      <div class="nav-logo-icon">🌱</div>
+      Root<span>Bridge</span>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><button onclick="navigate('home')" id="nav-home">Home</button></li>
+      <li><button onclick="navigate('about')" id="nav-about">About Us</button></li>
+      <li><button onclick="navigate('mission')" id="nav-mission">Our Mission</button></li>
+      <li><button onclick="navigate('programs')" id="nav-programs">Programs</button></li>
+      <li><button onclick="navigate('stories')" id="nav-stories">Success Stories</button></li>
+      <li><button onclick="navigate('gallery')" id="nav-gallery">Gallery</button></li>
+      <li><button onclick="navigate('volunteer')" id="nav-volunteer">Volunteer</button></li>
+      <li><button onclick="navigate('donate')" id="nav-donate" class="nav-donate-btn">Donate</button></li>
+      <li><button onclick="navigate('contact')" id="nav-contact">Contact</button></li>
+      <li><button onclick="navigate('blog')" id="nav-blog">Blog/News</button></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════════════════════════
+     HOME PAGE
+══════════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="deco deco-c1"></div>
+    <div class="deco deco-c2"></div>
+    <div class="deco deco-c3"></div>
+    <div class="hero-inner">
+      <div class="hero-content">
+        <p class="hero-label">Community · Education · Empowerment</p>
+        <h1>Building <em>Bridges</em> to a Brighter Future</h1>
+        <p>RootBridge connects underserved communities with education, skills, and opportunity — creating lasting change from the ground up.</p>
+        <div class="hero-ctas">
+          <button class="btn btn-yellow" onclick="navigate('donate')">💛 Donate Now</button>
+          <button class="btn btn-outline" onclick="navigate('programs')">Explore Programs →</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><strong>12K+</strong><span>Lives Impacted</span></div>
+          <div class="hero-stat"><strong>48</strong><span>Communities</span></div>
+          <div class="hero-stat"><strong>93%</strong><span>Program Success</span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card-stack">
+          <div class="hero-card-back"></div>
+          <div class="hero-card-front">
+            <h3>📊 2024 Impact Report</h3>
+            <div class="impact-bar">
+              <label><span>Education Access</span><span>87%</span></label>
+              <div class="impact-bar-track"><div class="impact-bar-fill" style="width:87%;background:var(--teal);"></div></div>
+            </div>
+            <div class="impact-bar">
+              <label><span>Skills Training</span><span>74%</span></label>
+              <div class="impact-bar-track"><div class="impact-bar-fill" style="width:74%;background:var(--green);"></div></div>
+            </div>
+            <div class="impact-bar">
+              <label><span>Economic Mobility</span><span>62%</span></label>
+              <div class="impact-bar-track"><div class="impact-bar-fill" style="width:62%;background:var(--yellow);"></div></div>
+            </div>
+            <div class="impact-bar">
+              <label><span>Healthcare Access</span><span>91%</span></label>
+              <div class="impact-bar-track"><div class="impact-bar-fill" style="width:91%;background:var(--orange);"></div></div>
+            </div>
+            <div style="margin-top:1.5rem;padding:1rem;background:#f8f7fe;border-radius:10px;text-align:center;">
+              <div style="font-family:var(--font-display);font-size:1.8rem;color:var(--indigo);font-weight:800;">₹2.4 Cr</div>
+              <div style="font-size:0.75rem;color:var(--text-mid);">Total community investment in 2024</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Marquee -->
+  <div class="marquee-strip">
+    <div class="marquee-inner">
+      <span>Education for All</span>
+      <span>Skill Development</span>
+      <span>Women Empowerment</span>
+      <span>Rural Outreach</span>
+      <span>Healthcare Access</span>
+      <span>Youth Leadership</span>
+      <span>Digital Literacy</span>
+      <span>Community Gardens</span>
+      <span>Education for All</span>
+      <span>Skill Development</span>
+      <span>Women Empowerment</span>
+      <span>Rural Outreach</span>
+      <span>Healthcare Access</span>
+      <span>Youth Leadership</span>
+      <span>Digital Literacy</span>
+      <span>Community Gardens</span>
+    </div>
+  </div>
+
+  <!-- Impact Numbers -->
+  <section class="section impact-section">
+    <div class="deco" style="width:400px;height:400px;background:var(--periwinkle);top:-100px;right:-100px;"></div>
+    <div class="section-inner">
+      <p class="section-label">Our Reach</p>
+      <h2 class="section-title light">Impact That Speaks<br>For Itself</h2>
+      <div class="impact-grid">
+        <div class="impact-cell"><span class="impact-num">12,400+</span><p>Lives Directly Impacted</p></div>
+        <div class="impact-cell"><span class="impact-num">48</span><p>Communities Served</p></div>
+        <div class="impact-cell"><span class="impact-num">320+</span><p>Volunteers Active</p></div>
+        <div class="impact-cell"><span class="impact-num">8 yrs</span><p>Of Dedicated Service</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs Preview -->
+  <section class="section" style="background:#f8f7fe;">
+    <div class="section-inner">
+      <p class="section-label">What We Do</p>
+      <h2 class="section-title">Programs That Transform</h2>
+      <p class="section-subtitle">Every initiative is designed with communities — not just for them.</p>
+      <div class="grid-3" style="margin-top:2.5rem;">
+        <div class="card prog-card">
+          <div class="prog-icon" style="background:rgba(86,196,194,0.15);">📚</div>
+          <h3>BridgeLearn</h3>
+          <p>Free after-school education centres in 24 villages, supporting 3,400 children with qualified teachers and digital tools.</p>
+          <button class="btn btn-teal" style="margin-top:1.25rem;font-size:0.82rem;padding:0.5rem 1.2rem;" onclick="navigate('programs')">Learn More →</button>
+        </div>
+        <div class="card prog-card">
+          <div class="prog-icon" style="background:rgba(45,187,104,0.15);">🛠️</div>
+          <h3>SkillBridge</h3>
+          <p>Vocational training in carpentry, tailoring, digital skills, and entrepreneurship — equipping 1,800 adults annually.</p>
+          <button class="btn btn-teal" style="margin-top:1.25rem;font-size:0.82rem;padding:0.5rem 1.2rem;" onclick="navigate('programs')">Learn More →</button>
+        </div>
+        <div class="card prog-card">
+          <div class="prog-icon" style="background:rgba(247,107,42,0.15);">🌸</div>
+          <h3>HerBridge</h3>
+          <p>Women's empowerment through self-help groups, legal literacy, health awareness, and micro-financing support.</p>
+          <button class="btn btn-teal" style="margin-top:1.25rem;font-size:0.82rem;padding:0.5rem 1.2rem;" onclick="navigate('programs')">Learn More →</button>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2.5rem;">
+        <button class="btn btn-yellow" onclick="navigate('programs')">View All Programs</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Story Snippet -->
+  <section class="section">
+    <div class="section-inner">
+      <p class="section-label">Voices of Change</p>
+      <h2 class="section-title">Real People, Real Impact</h2>
+      <div class="grid-3" style="margin-top:2.5rem;">
+        <div class="card story-card">
+          <p class="story-text">"Because of BridgeLearn, I passed my 10th boards with 84%. Now I want to become a teacher and come back to my village."</p>
+          <div class="story-person">
+            <div class="story-avatar" style="background:var(--teal);">P</div>
+            <div><h4>Priya Devi</h4><p>BridgeLearn Graduate, Rajasthan</p></div>
+          </div>
+        </div>
+        <div class="card story-card">
+          <p class="story-text">"The SkillBridge carpentry training gave me a real trade. I now run my own small workshop with two employees."</p>
+          <div class="story-person">
+            <div class="story-avatar" style="background:var(--green);">R</div>
+            <div><h4>Rajan Mehra</h4><p>SkillBridge Graduate, Madhya Pradesh</p></div>
+          </div>
+        </div>
+        <div class="card story-card">
+          <p class="story-text">"HerBridge taught me I have rights. I started a savings group in my village and 22 women joined. We feel powerful now."</p>
+          <div class="story-person">
+            <div class="story-avatar" style="background:var(--orange);">S</div>
+            <div><h4>Sunita Rao</h4><p>HerBridge Member, Odisha</p></div>
+          </div>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2.5rem;">
+        <button class="btn btn-yellow" onclick="navigate('stories')">Read More Stories</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <div class="cta-banner">
+    <div class="deco" style="width:300px;height:300px;background:var(--orange);top:-80px;left:-80px;"></div>
+    <div class="deco" style="width:200px;height:200px;background:var(--teal);bottom:-60px;right:-60px;"></div>
+    <div class="cta-banner-inner">
+      <h2>Every Rupee Builds a Bridge</h2>
+      <p>₹500 can provide a child with books for a year. ₹2,000 supports a woman's skills training. What bridge will you build today?</p>
+      <div class="cta-banner-btns">
+        <button class="btn btn-yellow" onclick="navigate('donate')">Donate Now</button>
+        <button class="btn btn-outline" onclick="navigate('volunteer')">Become a Volunteer</button>
+      </div>
+    </div>
+  </div>
+</div><!-- end home -->
+
+
+<!-- ══════════════════════════════════════════════════
+     ABOUT PAGE
+══════════════════════════════════════════════════ -->
+<div id="page-about" class="page">
+  <div class="page-hero">
+    <div class="deco" style="width:250px;height:250px;background:var(--orange);top:-80px;right:-60px;"></div>
+    <div class="deco" style="width:150px;height:150px;background:var(--teal);bottom:-40px;left:10%;"></div>
+    <div class="page-hero-inner">
+      <p class="breadcrumb">Home / <span>About Us</span></p>
+      <p class="section-label">Our Story</p>
+      <h1>We Are RootBridge</h1>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-inner">
+      <div class="grid-2">
+        <div>
+          <p class="section-label">Founded 2016</p>
+          <h2 class="section-title">Born from a Simple Belief</h2>
+          <p style="color:var(--text-mid);line-height:1.8;margin-bottom:1rem;">RootBridge was founded in 2016 by a small group of educators, social workers, and community organizers who believed that lasting change must begin at the roots — in families, schools, and neighbourhoods that have been overlooked for too long.</p>
+          <p style="color:var(--text-mid);line-height:1.8;margin-bottom:1.5rem;">We chose the name <strong>RootBridge</strong> deliberately: our work is about rooting people in dignity and opportunity, then building bridges to a wider world of possibility.</p>
+          <button class="btn btn-yellow" onclick="navigate('mission')">Our Mission →</button>
+        </div>
+        <div style="background:var(--indigo);border-radius:24px;padding:2.5rem;color:var(--white);position:relative;overflow:hidden;">
+          <div class="deco" style="width:180px;height:180px;background:var(--orange);top:-60px;right:-60px;"></div>
+          <p style="font-family:var(--font-display);font-size:1.5rem;font-weight:700;margin-bottom:1rem;position:relative;z-index:2;">Our Timeline</p>
+          <div style="position:relative;z-index:2;">
+            <div style="display:flex;gap:1rem;margin-bottom:1.5rem;">
+              <div style="width:36px;height:36px;background:var(--teal);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--font-mono);font-size:0.65rem;font-weight:700;">16</div>
+              <div><strong style="color:var(--teal);">2016</strong> — Founded in Mumbai with 3 volunteers and 1 learning centre</div>
+            </div>
+            <div style="display:flex;gap:1rem;margin-bottom:1.5rem;">
+              <div style="width:36px;height:36px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--font-mono);font-size:0.65rem;font-weight:700;">18</div>
+              <div><strong style="color:var(--green);">2018</strong> — Expanded to 12 communities, launched SkillBridge</div>
+            </div>
+            <div style="display:flex;gap:1rem;margin-bottom:1.5rem;">
+              <div style="width:36px;height:36px;background:var(--yellow);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--font-mono);font-size:0.65rem;font-weight:700;">20</div>
+              <div><strong style="color:var(--yellow);">2020</strong> — HerBridge launched; Covid relief for 2,200 families</div>
+            </div>
+            <div style="display:flex;gap:1rem;">
+              <div style="width:36px;height:36px;background:var(--orange);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--font-mono);font-size:0.65rem;font-weight:700;">24</div>
+              <div><strong style="color:var(--orange);">2024</strong> — 12,400+ lives impacted; operating in 48 communities</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:#f8f7fe;">
+    <div class="section-inner">
+      <p class="section-label">Leadership</p>
+      <h2 class="section-title">The Team Behind the Bridge</h2>
+      <div class="team-grid">
+        <div class="card team-card">
+          <div class="team-avatar" style="background:var(--indigo);">AK</div>
+          <h4>Ananya Krishnan</h4>
+          <p>Founder & Executive Director</p>
+          <p style="font-size:0.78rem;color:var(--teal);margin-top:0.25rem;">Former UNICEF Programme Officer</p>
+        </div>
+        <div class="card team-card">
+          <div class="team-avatar" style="background:var(--periwinkle);">VR</div>
+          <h4>Vikram Rao</h4>
+          <p>Co-Founder & Head of Programs</p>
+          <p style="font-size:0.78rem;color:var(--teal);margin-top:0.25rem;">IIM Ahmedabad · Social Entrepreneur</p>
+        </div>
+        <div class="card team-card">
+          <div class="team-avatar" style="background:var(--teal);">MM</div>
+          <h4>Meena Mukherjee</h4>
+          <p>Director, Community Outreach</p>
+          <p style="font-size:0.78rem;color:var(--teal);margin-top:0.25rem;">25 years in grassroots development</p>
+        </div>
+        <div class="card team-card">
+          <div class="team-avatar" style="background:var(--green);">DS</div>
+          <h4>Dev Sharma</h4>
+          <p>Head of Operations & Finance</p>
+          <p style="font-size:0.78rem;color:var(--teal);margin-top:0.25rem;">CA · Impact Investing Specialist</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-inner">
+      <p class="section-label">What Drives Us</p>
+      <h2 class="section-title">Our Core Values</h2>
+      <div class="value-cards">
+        <div class="value-card"><div style="font-size:2rem;margin-bottom:0.75rem;">🌱</div><h3>Community-First</h3><p>Every decision is made with — not just for — the communities we serve. Their voices shape our programs.</p></div>
+        <div class="value-card"><div style="font-size:2rem;margin-bottom:0.75rem;">🔬</div><h3>Evidence-Driven</h3><p>We measure what matters and are honest about what works. Our data shapes our direction.</p></div>
+        <div class="value-card"><div style="font-size:2rem;margin-bottom:0.75rem;">⚖️</div><h3>Dignity & Justice</h3><p>We see every person as a rights-holder, not a beneficiary. Our work is rooted in justice and respect.</p></div>
+      </div>
+    </div>
+  </section>
+</div><!-- end about -->
+
+
+<!-- ══════════════════════════════════════════════════
+     MISSION PAGE
+══════════════════════════════════════════════════ -->
+<div id="page-mission" class="page">
+  <div class="page-hero">
+    <div class="deco" style="width:220px;height:220px;background:var(--green);top:-70px;right:8%;"></div>
+    <div class="page-hero-inner">
+      <p class="breadcrumb">Home / <span>Our Mission</span></p>
+      <p class="section-label">Why We Exist</p>
+      <h1>Our Mission & Vision</h1>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-inner">
+      <div class="grid-2">
+        <div>
+          <p class="section-label">Mission</p>
+          <h2 class="section-title">What We Set Out to Do</h2>
+          <p style="color:var(--text-mid);line-height:1.85;font-size:1.05rem;border-left:4px solid var(--teal);padding-left:1.25rem;margin-bottom:1.5rem;font-style:italic;">"To build lasting bridges of education, opportunity, and dignity for India's most underserved communities — empowering individuals, strengthening families, and transforming society from the roots up."</p>
+          <p style="color:var(--text-mid);line-height:1.8;">We pursue this mission through direct community programmes, partnerships with government and civil society, and by equipping community members themselves to lead change in their own neighbourhoods.</p>
+        </div>
+        <div style="background:rgba(86,196,194,0.08);border-radius:20px;padding:2.5rem;">
+          <p class="section-label">Vision</p>
+          <h3 style="font-family:var(--font-display);color:var(--indigo);font-size:1.5rem;margin-bottom:1rem;">A World Without Bridges</h3>
+          <p style="color:var(--text-mid);line-height:1.8;margin-bottom:1rem;">Our long-term vision is a world where the bridges we build become unnecessary — where every child has access to quality education, every adult can earn with dignity, and no community is left behind by systems designed to exclude them.</p>
+          <p style="color:var(--text-mid);line-height:1.8;">Until that day, we keep building.</p>
+        </div>
+      </div>
+
+      <h2 class="section-title" style="margin-top:4rem;">The Four Pillars of Our Work</h2>
+      <div class="mission-pillars">
+        <div class="pillar">
+          <div class="pillar-icon">📚</div>
+          <div><h3>Education Access</h3><p>Removing barriers to quality schooling for children in under-resourced communities through learning centres, scholarships, and teacher development.</p></div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🛠️</div>
+          <div><h3>Economic Empowerment</h3><p>Building livelihoods through vocational skills, entrepreneurship support, and access to micro-finance for adults and youth.</p></div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🌸</div>
+          <div><h3>Gender Equity</h3><p>Challenging systemic inequalities through women-led self-help groups, legal awareness, and programmes that shift power toward women.</p></div>
+        </div>
+        <div class="pillar">
+          <div class="pillar-icon">🏥</div>
+          <div><h3>Health & Wellbeing</h3><p>Connecting communities to healthcare, nutrition programmes, and mental wellness resources as foundations for all other development.</p></div>
+        </div>
+      </div>
+
+      <div style="margin-top:4rem;background:var(--indigo);border-radius:20px;padding:2.5rem;">
+        <p class="section-label">Aligned With</p>
+        <h3 style="font-family:var(--font-display);color:var(--white);font-size:1.4rem;margin-bottom:1rem;">UN Sustainable Development Goals</h3>
+        <p style="color:rgba(255,255,255,0.7);margin-bottom:1.5rem;font-size:0.9rem;">Our work directly contributes to these global goals:</p>
+        <div class="sdg-grid">
+          <div class="sdg-pill" style="background:rgba(229,36,59,0.7);">SDG 1 — No Poverty</div>
+          <div class="sdg-pill" style="background:rgba(221,166,58,0.7);">SDG 2 — Zero Hunger</div>
+          <div class="sdg-pill" style="background:rgba(76,159,56,0.7);">SDG 3 — Good Health</div>
+          <div class="sdg-pill" style="background:rgba(197,25,45,0.7);">SDG 4 — Quality Education</div>
+          <div class="sdg-pill" style="background:rgba(255,58,33,0.7);">SDG 5 — Gender Equality</div>
+          <div class="sdg-pill" style="background:rgba(38,189,226,0.7);">SDG 8 — Decent Work</div>
+          <div class="sdg-pill" style="background:rgba(25,117,43,0.7);">SDG 10 — Reduced Inequalities</div>
+          <div class="sdg-pill" style="background:rgba(25,72,106,0.7);">SDG 17 — Partnerships</div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end mission -->
+
+
+<!-- ══════════════════════════════════════════════════
+     PROGRAMS PAGE
+══════════════════════════════════════════════════ -->
+<div id="page-programs" class="page">
+  <div class="page-hero">
+    <div class="deco" style="width:200px;height:200px;background:var(--yellow);top:-60px;right:5%;"></div>
+    <div class="page-hero-inner">
+      <p class="breadcrumb">Home / <span>Programs</span></p>
+      <p class="section-label">What We Do</p>
+      <h1>Our Programs</h1>
+    </div>
+  </div>
+  <section class="section">
+    <div class="section-inner">
+      <p class="section-subtitle" style="margin-bottom:2.5rem;">Six focused initiatives, each designed with communities and measured for real-world impact.</p>
+      <div class="programs-grid">
+        <div class="program-card">
+          <div class="program-card-header" style="background:linear-gradient(135deg,var(--teal),var(--periwinkle));">
+            <p class="prog-badge">Education</p>
+            <h3>📚 BridgeLearn</h3>
+          </div>
+          <div class="program-card-body">
+            <p>Free after-school learning centres in 24 villages, offering foundational literacy, numeracy, and digital skills for children aged 6–16. Over 3,400 children enrolled in 2024.</p>
+            <div class="program-meta">
+              <span class="badge badge-teal">3,400+ Children</span>
+              <span class="badge badge-green">24 Villages</span>
+            </div>
+          </div>
+        </div>
+        <div class="program-card">
+          <div class="program-card-header" style="background:linear-gradient(135deg,var(--green),var(--teal));">
+            <p class="prog-badge">Livelihoods</p>
+            <h3>🛠️ SkillBridge</h3>
+          </div>
+          <div class="program-card-body">
+            <p>Vocational training in carpentry, tailoring, mobile repair, digital work, and entrepreneurship. Equipping 1,800 adults annually with market-ready skills and job placement support.</p>
+            <div class="program-meta">
+              <span class="badge badge-green">1,800+ Adults/yr</span>
+              <span class="badge badge-yellow">78% Placement</span>
+            </div>
+          </div>
+        </div>
+        <div class="program-card">
+          <div class="program-card-header" style="background:linear-gradient(135deg,var(--orange),#e6b418);">
+            <p class="prog-badge">Gender Equity</p>
+            <h3>🌸 HerBridge</h3>
+          </div>
+          <div class="program-card-body">
+            <p>Women's empowerment through self-help groups, legal literacy, health awareness, and access to micro-finance. 840 women currently in active SHGs across 18 districts.</p>
+            <div class="program-meta">
+              <span class="badge badge-orange">840 Women</span>
+              <span class="badge badge-teal">18 Districts</span>
+            </div>
+          </div>
+        </div>
+        <div class="program-card">
+          <div class="program-card-header" style="background:linear-gradient(135deg,var(--indigo),var(--periwinkle));">
+            <p class="prog-badge">Health</p>
+            <h3>🏥 HealthBridge</h3>
+          </div>
+          <div class="program-card-body">
+            <p>Mobile health camps, nutrition monitoring, maternal health support, and mental wellness programmes reaching 4,200 people across remote communities every year.</p>
+            <div class="program-meta">
+              <span class="badge badge-teal">4,200 People/yr</span>
+              <span class="badge badge-green">32 Camps</span>
+            </div>
+          </div>
+        </div>
+        <div class="program-card">
+          <div class="program-card-header" style="background:linear-gradient(135deg,var(--yellow),var(--orange));">
+            <p class="prog-badge">Youth</p>
+            <h3>🚀 LeadBridge</h3>
+          </div>
+          <div class="program-card-body">
+            <p>Youth leadership training for 18–25 year olds, turning local youth into community change-makers through mentorship, project grants, and civic engagement modules.</p>
+            <div class="program-meta">
+              <span class="badge badge-yellow">200+ Youth Leaders</span>
+              <span class="badge badge-orange">₹15L in Grants</span>
+            </div>
+          </div>
+        </div>
+        <div class="program-card">
+          <div class="program-card-header" style="background:linear-gradient(135deg,#2DBB68,#37307A);">
+            <p class="prog-badge">Environment</p>
+            <h3>🌿 GreenBridge</h3>
+          </div>
+          <div class="program-card-body">
+            <p>Community kitchen gardens, rainwater harvesting, and clean-energy cooking stoves — linking environmental sustainability with food security and household savings.</p>
+            <div class="program-meta">
+              <span class="badge badge-green">600 Households</span>
+              <span class="badge badge-teal">12 Villages</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end programs -->
+
+
+<!-- ══════════════════════════════════════════════════
+     SUCCESS STORIES PAGE
+══════════════════════════════════════════════════ -->
+<div id="page-stories" class="page">
+  <div class="page-hero">
+    <div class="deco" style="width:200px;height:200px;background:var(--teal);top:-50px;right:10%;"></div>
+    <div class="page-hero-inner">
+      <p class="breadcrumb">Home / <span>Success Stories</span></p>
+      <p class="section-label">Real Impact</p>
+      <h1>Success Stories</h1>
+    </div>
+  </div>
+  <section class="section">
+    <div class="section-inner">
+      <p class="section-subtitle" style="margin-bottom:2.5rem;">These are not statistics. These are people whose lives changed — and who are now changing others.</p>
+      <div class="stories-grid">
+        <div class="card story-card">
+          <p class="story-text">"Because of BridgeLearn, I passed my 10th boards with 84%. My parents never went to school. Now I want to be a teacher and come back to serve my village."</p>
+          <div class="story-person">
+            <div class="story-avatar" style="background:var(--teal);">P</div>
+            <div><h4>Priya Devi, 16</h4><p>BridgeLearn Graduate · Rajasthan</p></div>
+          </div>
+        </div>
+        <div class="card story-card">
+          <p class="story-text">"The carpentry training gave me a proper trade. I now run my own workshop with two young men I've trained myself. RootBridge gave me a purpose."</p>
+          <div class="story-person">
+            <div class="story-avatar" style="background:var(--green);">R</div>
+            <div><h4>Rajan Mehra, 29</h4><p>SkillBridge Graduate · Madhya Pradesh</p></div>
+          </div>
+        </div>
+        <div class="card story-card">
+          <p class="story-text">"HerBridge taught me I have rights. I started a savings circle in my village and 22 women joined. We feel powerful together. My husband respects me differently now."</p>
+          <div class="story-person">
+            <div class="story-avatar" style="background:var(--orange);">S</div>
+            <div><h4>Sunita Rao, 34</h4><p>HerBridge SHG Leader · Odisha</p></div>
+          </div>
+        </div>
+        <div class="card story-card">
+          <p class="story-text">"I was about to drop out of school. The scholarship covered my fees and the BridgeLearn tutors helped me understand science. I just got into an engineering college."</p>
+          <div class="story-person">
+            <div class="story-avatar" style="background:var(--indigo);">A</div>
+            <div><h4>Arjun Patel, 18</h4><p>BridgeLearn Scholar · Gujarat</p></div>
+          </div>
+        </div>
+        <div class="card story-card">
+          <p class="story-text">"The HealthBridge camp detected my daughter's anaemia early. Without that camp, we would never have known until it was serious. My daughter is healthy and studying now."</p>
+          <div class="story-person">
+            <div class="story-avatar" style="background:var(--periwinkle);">L</div>
+            <div><h4>Lakshmi Iyer, 38</h4><p>HealthBridge Beneficiary · Tamil Nadu</p></div>
+          </div>
+        </div>
+        <div class="card story-card">
+          <p class="story-text">"LeadBridge gave me a grant to start a library in my community. 140 people use it now. I am 22 and already a change-maker. That is the gift RootBridge gave me."</p>
+          <div class="story-person">
+            <div class="story-avatar" style="background:var(--yellow);color:var(--indigo);">K</div>
+            <div><h4>Kavya Nair, 22</h4><p>LeadBridge Youth Leader · Kerala</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end stories -->
+
+
+<!-- ══════════════════════════════════════════════════
+     GALLERY PAGE
+══════════════════════════════════════════════════ -->
+<div id="page-gallery" class="page">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <p class="breadcrumb">Home / <span>Gallery</span></p>
+      <p class="section-label">In the Field</p>
+      <h1>Our Gallery</h1>
+    </div>
+  </div>
+  <section class="section">
+    <div class="section-inner">
+      <p class="section-subtitle" style="margin-bottom:2rem;">A glimpse into our communities, classrooms, camps, and celebrations.</p>
+      <div class="gallery-grid">
+        <div class="gallery-item" style="background:linear-gradient(135deg,var(--teal),var(--periwinkle));">
+          <div class="gallery-placeholder"><span>📚</span><p>BridgeLearn Classroom</p></div>
+          <div class="gallery-overlay">🔍</div>
+        </div>
+        <div class="gallery-item" style="background:linear-gradient(135deg,var(--green),var(--teal));">
+          <div class="gallery-placeholder"><span>🌿</span><p>GreenBridge Garden</p></div>
+          <div class="gallery-overlay">🔍</div>
+        </div>
+        <div class="gallery-item" style="background:linear-gradient(135deg,var(--indigo),var(--periwinkle));">
+          <div class="gallery-placeholder"><span>👩‍💼</span><p>HerBridge SHG Meeting</p></div>
+          <div class="gallery-overlay">🔍</div>
+        </div>
+        <div class="gallery-item" style="background:linear-gradient(135deg,var(--orange),var(--yellow));">
+          <div class="gallery-placeholder"><span>🛠️</span><p>SkillBridge Workshop</p></div>
+          <div class="gallery-overlay">🔍</div>
+        </div>
+        <div class="gallery-item" style="background:linear-gradient(135deg,var(--yellow),var(--orange));">
+          <div class="gallery-placeholder"><span>🏥</span><p>HealthBridge Camp</p></div>
+          <div class="gallery-overlay">🔍</div>
+        </div>
+        <div class="gallery-item" style="background:linear-gradient(135deg,var(--periwinkle),var(--indigo));">
+          <div class="gallery-placeholder"><span>🚀</span><p>LeadBridge Youth Summit</p></div>
+          <div class="gallery-overlay">🔍</div>
+        </div>
+        <div class="gallery-item" style="background:linear-gradient(135deg,var(--green),var(--indigo));">
+          <div class="gallery-placeholder"><span>🎉</span><p>Annual Celebration 2024</p></div>
+          <div class="gallery-overlay">🔍</div>
+        </div>
+        <div class="gallery-item" style="background:linear-gradient(135deg,var(--teal),var(--green));">
+          <div class="gallery-placeholder"><span>🌱</span><p>Community Tree Planting</p></div>
+          <div class="gallery-overlay">🔍</div>
+        </div>
+      </div>
+      <p style="text-align:center;color:var(--text-mid);font-size:0.85rem;margin-top:2rem;font-family:var(--font-mono);">Upload your own photos by tagging us @rootbridge_ngo on social media</p>
+    </div>
+  </section>
+</div><!-- end gallery -->
+
+
+<!-- ══════════════════════════════════════════════════
+     VOLUNTEER PAGE
+══════════════════════════════════════════════════ -->
+<div id="page-volunteer" class="page">
+  <div class="page-hero">
+    <div class="deco" style="width:180px;height:180px;background:var(--green);top:-50px;right:8%;"></div>
+    <div class="page-hero-inner">
+      <p class="breadcrumb">Home / <span>Volunteer</span></p>
+      <p class="section-label">Join the Team</p>
+      <h1>Volunteer With Us</h1>
+    </div>
+  </div>
+  <section class="section" style="background:#f8f7fe;">
+    <div class="section-inner">
+      <h2 class="section-title">Open Volunteer Roles</h2>
+      <p class="section-subtitle" style="margin-bottom:2.5rem;">Whether you have a weekend or a year, there's a way to contribute.</p>
+      <div class="volunteer-roles">
+        <div class="role-card">
+          <div style="font-size:1.5rem;margin-bottom:0.5rem;">📖</div>
+          <h3>Teaching Volunteer</h3>
+          <p>Support BridgeLearn tutors in after-school sessions. Background in education preferred but not required.</p>
+          <span class="badge badge-teal">Weekend / Flexible</span>
+        </div>
+        <div class="role-card">
+          <div style="font-size:1.5rem;margin-bottom:0.5rem;">💻</div>
+          <h3>Tech & Digital Skills</h3>
+          <p>Teach digital literacy, run coding workshops, or support our internal technology projects.</p>
+          <span class="badge badge-orange">Remote Available</span>
+        </div>
+        <div class="role-card">
+          <div style="font-size:1.5rem;margin-bottom:0.5rem;">🏥</div>
+          <h3>Healthcare Professional</h3>
+          <p>Join our mobile health camps as a doctor, nurse, or health educator. Quarterly camps across 5 states.</p>
+          <span class="badge badge-green">Quarterly Camps</span>
+        </div>
+        <div class="role-card">
+          <div style="font-size:1.5rem;margin-bottom:0.5rem;">📸</div>
+          <h3>Content & Communications</h3>
+          <p>Document stories, create social media content, write blogs, or support our fundraising campaigns.</p>
+          <span class="badge badge-yellow">Remote Available</span>
+        </div>
+        <div class="role-card">
+          <div style="font-size:1.5rem;margin-bottom:0.5rem;">🌱</div>
+          <h3>Field Program Support</h3>
+          <p>Work alongside our community organizers in the field — surveys, training facilitation, logistics.</p>
+          <span class="badge badge-teal">On-site · 3+ Months</span>
+        </div>
+        <div class="role-card">
+          <div style="font-size:1.5rem;margin-bottom:0.5rem;">⚖️</div>
+          <h3>Legal & Advocacy</h3>
+          <p>Support HerBridge legal literacy sessions or help with our policy advocacy work. Law background required.</p>
+          <span class="badge badge-orange">Specialist Role</span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="section-inner">
+      <h2 class="section-title" style="text-align:center;">Apply to Volunteer</h2>
+      <p style="text-align:center;color:var(--text-mid);margin-bottom:2.5rem;">We'll get back to you within 5 working days.</p>
+      <div class="vol-form">
+        <h3>Volunteer Application</h3>
+        <div class="form-row">
+          <div class="form-group"><label>First Name</label><input type="text" placeholder="Ananya"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" placeholder="Sharma"></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="ananya@email.com"></div>
+        <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="+91 9876543210"></div>
+        <div class="form-group"><label>Which role interests you?</label>
+          <select>
+            <option>Teaching Volunteer</option>
+            <option>Tech & Digital Skills</option>
+            <option>Healthcare Professional</option>
+            <option>Content & Communications</option>
+            <option>Field Program Support</option>
+            <option>Legal & Advocacy</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Availability</label>
+          <select>
+            <option>Weekends only</option>
+            <option>Part-time (2-3 days/week)</option>
+            <option>Full-time (3+ months)</option>
+            <option>Remote / Flexible</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Tell us about yourself & why you want to volunteer</label><textarea placeholder="Share your background, skills, and motivation..."></textarea></div>
+        <button class="btn btn-yellow" style="width:100%;justify-content:center;">Submit Application</button>
+      </div>
+    </div>
+  </section>
+</div><!-- end volunteer -->
+
+
+<!-- ══════════════════════════════════════════════════
+     DONATE PAGE
+══════════════════════════════════════════════════ -->
+<div id="page-donate" class="page">
+  <div class="donate-hero">
+    <div class="deco" style="width:250px;height:250px;background:var(--orange);top:-80px;left:-60px;"></div>
+    <div class="deco" style="width:180px;height:180px;background:var(--green);bottom:-60px;right:-40px;"></div>
+    <div style="position:relative;z-index:2;">
+      <p class="section-label" style="text-align:center;">Make a Difference</p>
+      <h1>Donate to RootBridge</h1>
+      <p>Every rupee you give builds a bridge to a better life. All donations are eligible for 80G tax deduction.</p>
+    </div>
+  </div>
+
+  <section class="section">
+    <div class="section-inner">
+      <div class="grid-2">
+        <div>
+          <h2 class="section-title">Choose Your Giving Level</h2>
+          <p style="color:var(--text-mid);margin-bottom:1.5rem;">One-time or monthly — every amount makes a real difference.</p>
+          <div class="donate-amounts">
+            <button class="amount-btn selected" onclick="selectAmount(this)">₹500</button>
+            <button class="amount-btn" onclick="selectAmount(this)">₹1,000</button>
+            <button class="amount-btn" onclick="selectAmount(this)">₹2,500</button>
+            <button class="amount-btn" onclick="selectAmount(this)">₹5,000</button>
+          </div>
+          <div class="form-group"><label>Or enter a custom amount (₹)</label><input type="number" placeholder="Custom amount" style="max-width:300px;"></div>
+          <div style="display:flex;gap:1rem;margin-bottom:2rem;">
+            <button class="btn btn-yellow">One-time Gift</button>
+            <button class="btn btn-teal">Monthly Giving</button>
+          </div>
+          <div style="background:#f8f7fe;border-radius:12px;padding:1.25rem;font-size:0.85rem;color:var(--text-mid);">
+            🔒 <strong>Safe & Secure:</strong> All transactions are encrypted. RootBridge is registered under FCRA and 80G.
+          </div>
+        </div>
+        <div>
+          <div class="vol-form">
+            <h3>Your Donation Details</h3>
+            <div class="form-row">
+              <div class="form-group"><label>First Name</label><input type="text" placeholder="Your name"></div>
+              <div class="form-group"><label>Last Name</label><input type="text" placeholder="Surname"></div>
+            </div>
+            <div class="form-group"><label>Email</label><input type="email" placeholder="email@example.com"></div>
+            <div class="form-group"><label>PAN (for 80G receipt)</label><input type="text" placeholder="ABCDE1234F"></div>
+            <div class="form-group"><label>Card Number</label><input type="text" placeholder="•••• •••• •••• ••••"></div>
+            <div class="form-row">
+              <div class="form-group"><label>Expiry</label><input type="text" placeholder="MM / YY"></div>
+              <div class="form-group"><label>CVV</label><input type="text" placeholder="•••"></div>
+            </div>
+            <button class="btn btn-yellow" style="width:100%;justify-content:center;font-size:1rem;padding:1rem;">💛 Donate ₹500 Now</button>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-title" style="margin-top:4rem;">What Your Gift Does</h2>
+      <div class="donate-impact-grid">
+        <div class="donate-impact-card"><div class="amount">₹500</div><p>Provides one child with textbooks and stationery for an entire school year</p></div>
+        <div class="donate-impact-card"><div class="amount">₹2,000</div><p>Covers one month of vocational skills training for one adult in SkillBridge</p></div>
+        <div class="donate-impact-card"><div class="amount">₹5,000</div><p>Funds a mobile health camp visit reaching 40–60 people in a remote village</p></div>
+      </div>
+    </div>
+  </section>
+</div><!-- end donate -->
+
+
+<!-- ══════════════════════════════════════════════════
+     CONTACT PAGE
+══════════════════════════════════════════════════ -->
+<div id="page-contact" class="page">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <p class="breadcrumb">Home / <span>Contact</span></p>
+      <p class="section-label">Get in Touch</p>
+      <h1>Contact Us</h1>
+    </div>
+  </div>
+  <section class="section">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <div>
+          <h2 class="section-title">We'd Love to Hear From You</h2>
+          <p style="color:var(--text-mid);line-height:1.8;margin-bottom:2.5rem;">Whether you want to volunteer, donate, partner with us, or just learn more — reach out and our team will respond within 2 working days.</p>
+          <div class="contact-info-item">
+            <div class="contact-icon">📍</div>
+            <div><h4>Head Office</h4><p>RootBridge Foundation, 4th Floor, Sewa Bhavan, Bandra West, Mumbai – 400050, Maharashtra</p></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon">📞</div>
+            <div><h4>Phone</h4><p>+91 22 6789 0123 (Mon–Fri, 9am–6pm)</p></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon">✉️</div>
+            <div><h4>Email</h4><p>hello@rootbridge.org<br>partnerships@rootbridge.org</p></div>
+          </div>
+          <div class="contact-info-item">
+            <div class="contact-icon">🌐</div>
+            <div><h4>Follow Us</h4><p>@rootbridge_ngo on Instagram, Facebook, LinkedIn & X</p></div>
+          </div>
+        </div>
+        <div class="vol-form">
+          <h3>Send a Message</h3>
+          <div class="form-row">
+            <div class="form-group"><label>Name</label><input type="text" placeholder="Your name"></div>
+            <div class="form-group"><label>Email</label><input type="email" placeholder="email@example.com"></div>
+          </div>
+          <div class="form-group"><label>Subject</label>
+            <select>
+              <option>General Inquiry</option>
+              <option>Volunteering</option>
+              <option>Donations & Partnerships</option>
+              <option>Media & Press</option>
+              <option>Program Information</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Message</label><textarea placeholder="How can we help you?" style="min-height:130px;"></textarea></div>
+          <button class="btn btn-yellow" style="width:100%;justify-content:center;">Send Message ✉️</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end contact -->
+
+
+<!-- ══════════════════════════════════════════════════
+     BLOG PAGE
+══════════════════════════════════════════════════ -->
+<div id="page-blog" class="page">
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <p class="breadcrumb">Home / <span>Blog & News</span></p>
+      <p class="section-label">Stories & Updates</p>
+      <h1>Blog & News</h1>
+    </div>
+  </div>
+  <section class="section">
+    <div class="section-inner">
+      <div class="blog-grid">
+        <div class="blog-card">
+          <div class="blog-thumb" style="background:linear-gradient(135deg,var(--teal),var(--periwinkle));">📚</div>
+          <div class="blog-body">
+            <p class="blog-meta">June 15, 2025 · Education</p>
+            <h3>How BridgeLearn Centres Are Closing the Learning Gap in Rural Rajasthan</h3>
+            <p>A look at how our after-school model is delivering measurable learning outcomes in areas where government schools are under-resourced.</p>
+            <a class="blog-read-more">Read More →</a>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-thumb" style="background:linear-gradient(135deg,var(--orange),var(--yellow));">🌸</div>
+          <div class="blog-body">
+            <p class="blog-meta">May 28, 2025 · Gender</p>
+            <h3>840 Women, 18 Districts: The HerBridge Effect in 2025</h3>
+            <p>Our annual HerBridge impact review shows how self-help group participation is transforming economic and social outcomes for rural women.</p>
+            <a class="blog-read-more">Read More →</a>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-thumb" style="background:linear-gradient(135deg,var(--green),var(--teal));">🛠️</div>
+          <div class="blog-body">
+            <p class="blog-meta">May 10, 2025 · Livelihoods</p>
+            <h3>From Classroom to Workshop: SkillBridge's 78% Job Placement Record</h3>
+            <p>How our vocational training program is redefining success metrics and creating lasting employment for marginalised adults.</p>
+            <a class="blog-read-more">Read More →</a>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-thumb" style="background:linear-gradient(135deg,var(--indigo),var(--periwinkle));">🏥</div>
+          <div class="blog-body">
+            <p class="blog-meta">April 22, 2025 · Health</p>
+            <h3>HealthBridge Conducts Its 32nd Mobile Camp — Reaching 4,200 People This Year</h3>
+            <p>Our HealthBridge team reflects on a year of mobile camps, early diagnoses, and the importance of going to where communities are.</p>
+            <a class="blog-read-more">Read More →</a>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-thumb" style="background:linear-gradient(135deg,var(--yellow),var(--orange));">🚀</div>
+          <div class="blog-body">
+            <p class="blog-meta">March 5, 2025 · Youth</p>
+            <h3>Meet Kavya: The 22-Year-Old Who Built a Library for 140 Neighbours</h3>
+            <p>A profile of one of our LeadBridge youth grant recipients and the community library project that's already changing lives.</p>
+            <a class="blog-read-more">Read More →</a>
+          </div>
+        </div>
+        <div class="blog-card">
+          <div class="blog-thumb" style="background:linear-gradient(135deg,var(--green),var(--indigo));">🌿</div>
+          <div class="blog-body">
+            <p class="blog-meta">February 14, 2025 · Environment</p>
+            <h3>GreenBridge: When Sustainability Meets Food Security</h3>
+            <p>How community kitchen gardens and clean-energy stoves are reducing household costs and improving nutrition simultaneously.</p>
+            <a class="blog-read-more">Read More →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div><!-- end blog -->
+
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="nav-logo" style="cursor:default;">
+        <div class="nav-logo-icon">🌱</div>
+        Root<span>Bridge</span>
+      </div>
+      <p>Building bridges of education, opportunity, and dignity for India's most underserved communities. Registered NGO · FCRA · 80G certified.</p>
+      <div class="social-links" style="margin-top:1.25rem;">
+        <a href="#">📘</a><a href="#">📸</a><a href="#">🐦</a><a href="#">💼</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><button onclick="navigate('home')">Home</button></li>
+        <li><button onclick="navigate('about')">About Us</button></li>
+        <li><button onclick="navigate('mission')">Our Mission</button></li>
+        <li><button onclick="navigate('programs')">Programs</button></li>
+        <li><button onclick="navigate('stories')">Success Stories</button></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Get Involved</h4>
+      <ul>
+        <li><button onclick="navigate('volunteer')">Volunteer</button></li>
+        <li><button onclick="navigate('donate')">Donate</button></li>
+        <li><button onclick="navigate('contact')">Partner With Us</button></li>
+        <li><button onclick="navigate('gallery')">Gallery</button></li>
+        <li><button onclick="navigate('blog')">Blog & News</button></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><button>Mumbai HQ</button></li>
+        <li><button>hello@rootbridge.org</button></li>
+        <li><button>+91 22 6789 0123</button></li>
+        <li><button>Mon–Fri, 9am–6pm</button></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 RootBridge Foundation. All rights reserved. CIN: U85100MH2016NPL12345</p>
+    <p style="color:rgba(255,255,255,0.35);">Made with 💜 for the communities we serve.</p>
+  </div>
+</footer>
+
+<script>
+  function navigate(page) {
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.nav-links button, .nav-links a').forEach(b => b.classList.remove('active'));
+    const target = document.getElementById('page-' + page);
+    if (target) target.classList.add('active');
+    const navBtn = document.getElementById('nav-' + page);
+    if (navBtn) navBtn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    // close mobile menu
+    document.getElementById('navLinks').classList.remove('open');
+  }
+
+  function toggleMenu() {
+    document.getElementById('navLinks').classList.toggle('open');
+  }
+
+  function selectAmount(btn) {
+    document.querySelectorAll('.amount-btn').forEach(b => b.classList.remove('selected'));
+    btn.classList.add('selected');
+  }
+
+  // Set home as active on load
+  navigate('home');
+</script>
+</body>
+</html>
